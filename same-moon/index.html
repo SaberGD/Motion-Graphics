@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Same Moon</title>
+<style>body{margin:0;background:#15182c;display:grid;place-items:center;height:100vh}canvas{height:100vh}</style>
+<canvas id="c"></canvas><script src="src/engine.js"></script><script src="src/characters.js"></script><script src="src/scenes.js"></script>
+<script>init(document.getElementById('c'));
+if(!location.hash){let s=performance.now();(function l(){render(Math.floor((performance.now()-s)/1000*FPS)%(DUR*FPS));requestAnimationFrame(l)})()}</script>
