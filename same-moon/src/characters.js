@@ -109,15 +109,16 @@ function character(K, s) {
   headAt(()=>K.boy?hairB(K,0,t):hairBackG(K,t));
   if(s.legs&&!p) legs(K);
   seed(K.boy?600:200); torso(K,b);
-  const ph=s.pose, early=p>0&&p<1.25, fk=[1,-1].map(k=>({k,q:flapPts(clamp(p-(k<0?.0:.07),0,2),k,b)}));
+  const ph=s.pose, early=p>0&&p<1.15, elb=k=>[k*lerp(204,158,clamp((p-1)*1.6)),lerp(112,206,clamp((p-1)*1.6))], fk=[1,-1].map(k=>({k,q:flapPts(clamp(p-(k<0?.0:.07),0,2),k,b)}));
   seed(700);
   if(ph==='phone'&&!p){ const y=(s.phoneY||0)+lift; for(const k of [-1,1]) arm(K,k,[k*158,232],[k*62,186+y]); }
   if(ph==='lap'&&!p) for(const k of [-1,1]) arm(K,k,[k*158,250],[k*60,352]);
   if(early) for(const {k,q} of fk) { const h=q[2]; if(p<.6) arm(K,k,[k*lerp(158,204,p),lerp(250,112,p)],[lerp(k*60,h[0]-k*14,Math.min(1,p*2.2)),lerp(352,h[1]+4,Math.min(1,p*2.2))]); }
+  if(p>=.6&&p<1.98) for(const {k,q} of fk){ seed(760+k*20); arm(K,k,elb(k),[q[2][0]-k*lerp(20,6,clamp(p-1)),q[2][1]+8]); } // arm stays under the blanket as it closes
   seed(K.boy?800:300);
   headAt(()=>{ for(const k of [-1,1]) if(K.boy||k*(s.tx||0)<0||1) el(k*82-(s.tx||0)*7,12,13,18,{f:K.skin,w:4}); face(K,s); if(K.boy) hairB(K,1,t,s.ty); else hairFrontG(K,t); });
   if(p>0.02) for(const {k,q} of fk) { seed(900+k*40); flap(clamp(p-(k<0?0:.07),0,2),k,b,K.ink);
-    if(p>=.6&&early) { const h=q[2]; g.save(); g.globalAlpha*=clamp((1.25-p)/.15); arm(K,k,[k*204,112],[h[0]-k*20,h[1]+8]); if(!K.boy&&k<0){ seed(330); headAt(()=>hairFrontG(K,t)); } g.restore(); }
+    if(p>=.6&&early) { const h=q[2]; g.save(); g.globalAlpha*=clamp((1.15-p)/.12); arm(K,k,elb(k),[h[0]-k*20,h[1]+8]); if(!K.boy&&k<0){ seed(330); headAt(()=>hairFrontG(K,t)); } g.restore(); }
     hand(K,q[2][0],q[2][1]+2,k*.2,1); }
   if(ph==='phone'&&!p){ const y=(s.phoneY||0)+lift; rrect(-47,82+y,94,176,16,{f:'#4C4660',w:4.6}); el(-24,106+y,8,8,{f:'#8E89A5',w:2.6}); el(-24,128+y,6,6,{f:'#8E89A5',w:2.4});
     hand(K,-50,184+y,.2,1); at(50,184+y,-1,()=>hand(K,0,0,.2,1)); if(s.glow) glow(0,60+y,170,'#CFE3FF',.38*s.glow); }
