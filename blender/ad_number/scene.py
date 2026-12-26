@@ -30,7 +30,7 @@ def tag(text, loc, on=False):
     c = rbox_("Card", (.86, .035, .50), .04, mat("Card on", "#c3161c", rough=.5) if on else flat("Card", "#e9e9e6", .6)); c.location = loc
     if on:
         bpy.ops.mesh.primitive_plane_add(size=1, location=(loc[0], loc[1] - .025, loc[2]), rotation=(math.pi / 2, 0, 0)); p = C.object; p.scale = (.76, .44, 1)
-        m = D.materials.new("Name"); m.use_nodes = True; t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = D.images.load(os.path.join(ADIR, "name.png")); b = m.node_tree.nodes["Principled BSDF"]
+        m = D.materials.new("Name"); m.use_nodes = True; t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = D.images.load(os.path.join(ADIR, "tex/name.png")); b = m.node_tree.nodes["Principled BSDF"]
         for s in ("Base Color", "Emission Color"): m.node_tree.links.new(t.outputs[0], b.inputs[s])
         b.inputs["Emission Strength"].default_value = .5; setmat(p, m); return
     k = D.curves.new("No", "FONT"); k.body, k.size, k.align_x, k.align_y, k.extrude, k.font = text, .46, "CENTER", "CENTER", .004, D.fonts.load(FONT, check_existing=True)
