@@ -200,3 +200,43 @@ def render(name, save_blend=False):
     if save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, name + ".blend"), compress=True)
     print("DONE", name)
+
+
+def glow(threshold=1.0, strength=.35, size=.55, kind="Bloom"):
+    """Compositor glare (Blender 5 compositing node group)."""
+    s = C.scene
+    g = D.node_groups.new("Glow", "CompositorNodeTree")
+    g.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    rl, gl, out = g.nodes.new("CompositorNodeRLayers"), g.nodes.new("CompositorNodeGlare"), g.nodes.new("NodeGroupOutput")
+    gl.inputs["Type"].default_value = kind
+    gl.inputs["Threshold"].default_value = threshold
+    gl.inputs["Strength"].default_value = strength
+    gl.inputs["Size"].default_value = size
+    g.links.new(rl.outputs["Image"], gl.inputs["Image"])
+    g.links.new(gl.outputs["Image"], out.inputs[0])
+    s.compositing_node_group = g
+    s.render.use_compositing = True
+
+
+def visible(o, camera=True, diffuse=True, glossy=True):
+    """Object properties > Visibility > Ray Visibility."""
+    o.visible_camera, o.visible_diffuse, o.visible_glossy = camera, diffuse, glossy
+    return o
+
+
+def emit(name, color, strength):
+    m = mat(name, "#000000")
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Emission Color"].default_value = srgb(color)
+    b.inputs["Emission Strength"].default_value = strength
+    return m
+
+
+def panel(loc, target, size, m, cam=False):
+    """Emitting plane = studio softbox."""
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc)
+    o = setmat(C.object, m)
+    o.scale = (size[0], size[1], 1)
+    look_at(o, target)
+    o.visible_camera = cam
+    return o
