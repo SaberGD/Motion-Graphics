@@ -1,11 +1,11 @@
 """One clock for picture, captions and sound (seconds)."""
 import numpy as np
 FPS = 30
-SHOTS = dict(A=(0, 2.5), B=(2.5, 5), C=(5, 9), D=(9, 13.5), E=(13.5, 16.2), F=(16.2, 19.4))      # F = the banner shot
+SHOTS = dict(A=(0, 2.5), B=(2.5, 5), C=(5, 9), D=(9, 13.5), E=(13.5, 16.2), F=(16.2, 20.0))      # F = the banner shot
 END = SHOTS["F"][1]
 STAMP = lambda row, col: .42 + .10 * row + .11 * abs(col) if (row or col) else .12               # when each number lands
 WALK, STOP, POINT, FLIP, WAVE = 5.15, 6.65, 6.95, 7.25, 7.55                                      # Maro enters, stops, points; card flips; colour spreads
-CARDS = (9.35, 10.7, 12.0)
+CARDS = (9.15, 10.2, 11.4)
 CERT, CLAP = 14.35, 14.55                                                                         # certificate lands
 BANNER0 = 1.15                                                                                    # banner footage time at the start of F
 

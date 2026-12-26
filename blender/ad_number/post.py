@@ -2,7 +2,7 @@
 import sys, os, cv2, numpy as np, times as T
 from concurrent.futures import ThreadPoolExecutor
 cv2.setNumThreads(1); H = os.path.dirname(os.path.abspath(__file__)); film, ban, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
-CAP = [("c1", 1.05, 2.5, 330), ("c2", 2.75, 4.85, 1560), ("c3", 7.75, 9.0, 330), ("c5", 14.5, 16.2, 330), ("c6", T.SHOTS["F"][0] + 1.45, T.END + 1, 1480)]     # file, in, out, centre y
+CAP = [("c1", 1.70, 2.5, 330), ("c2", 2.75, 4.85, 1560), ("c3", 7.75, 9.0, 330), ("c5", 14.85, 16.2, 330), ("c6", T.SHOTS["F"][0] + 1.95, T.END + 1, 1480)]     # file, in, out, centre y
 IMG = {c[0]: cv2.imread(f"{H}/tex/{c[0]}.png", cv2.IMREAD_UNCHANGED).astype("f4") / 255 for c in CAP}; W0, H0 = 1080, 1920
 gy, gx = np.mgrid[0:H0, 0:W0].astype("f4"); vig = (1 - .16 * ((gx / W0 - .5) ** 2 * 1.2 + (gy / H0 - .5) ** 2 * 1.6) * 2)[..., None]
 

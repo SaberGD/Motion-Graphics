@@ -49,7 +49,7 @@ for k in range(12):                                                 # Maro's cla
 A = os.path.join(H, "../ad_banner"); tmp = sys.argv[1] + ".b.wav"; subprocess.run([sys.executable, "sound.py", os.path.abspath(tmp)], cwd=A, check=True)
 b = np.frombuffer(open(tmp, "rb").read()[44:], "<i2").reshape(-1, 2) / 32768; os.remove(tmp); i0, i1 = int(T.SHOTS["F"][0] * SR), int(T.BANNER0 * SR); m = min(n - i0, len(b) - i1); FX[i0:i0 + m] += .85 * b[i1:i1 + m] * np.minimum(1, np.arange(m) / 1500)[:, None]
 # voice: one take per line at a fixed start, speeded up only if it would run into the next line
-VO = np.zeros(n); AT = dict(l1=.20, l2=2.62, l3=6.75, l4=9.1, l5=13.65, l6=16.75); LIM = dict(l1=2.55, l2=5.0, l3=9.0, l4=13.55, l5=16.6, l6=T.END - .1)
+VO = np.zeros(n); AT = dict(l1=.20, l2=2.68, l3=6.42, l4=9.0, l5=13.92, l6=16.95); LIM = dict(l1=2.65, l2=5.6, l3=8.95, l4=13.85, l5=16.88, l6=19.7)
 for k in AT:
     p = f"{H}/vo/{k}.mp3"
     if not os.path.exists(p): continue
