@@ -428,8 +428,14 @@ def glasses(M):
 
 # ---------------------------------------------------------------- body
 def mouth_line(M):
-    pts = [(x, 0, 0) for x in np.linspace(-.17, .17, 13)]
-    return [(x, -.93 + .55 * x * x, -.550 + 1.0 * x * x) for x, _, _ in pts]
+    """Smile curve dropped onto the face with a ray from the front, so it never floats in profile."""
+    head_ = max((o for o in D.objects if o.name.split(".")[0] == "Head"), key=lambda o: o.name)
+    out = []
+    for x in np.linspace(-.17, .17, 13):
+        z = -.550 + 1.0 * x * x
+        hit, loc, *_ = head_.ray_cast((x, -3, z), (0, 1, 0))
+        out.append((x, loc.y - .002, z))
+    return out
 
 
 def hand(M, curl=(18, 22, 16), spread=6, thumb=35):
