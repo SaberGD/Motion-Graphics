@@ -151,7 +151,7 @@ def walk():
         w = lambda p, s=s: -s * cos(TAU * (p - .02))                    # opposite to the same-side leg
         key(sh, "rotation_euler", lambda p, s=s, w=w: (rad(-34 * w(p) - 2), rad(-13 * s), 0))
         key(el, "rotation_euler", lambda p, s=s: (rad(-34 - 20 * -s * cos(TAU * (p - .09))), 0, 0))
-        key(wr, "rotation_euler", lambda p, s=s: (rad(-10 * -s * cos(TAU * (p - .20))), 0, rad(-70 * s)))
+        key(wr, "rotation_euler", lambda p, s=s: (rad(-10 * -s * cos(TAU * (p - .20))), 0, rad(75 * s)))
     for fr, z, y in ((1, 0, 0), (62, 0, 0), (76, -36, -5), (138, -34, -4), (154, 6, 2), (190, 6, 1), (N_FR + 1, 0, 0)):   # a glance at the camera
         head_.rotation_euler = (0, rad(y), rad(z)); head_.keyframe_insert("rotation_euler", frame=fr)
     blink(K["H"], (30, 70, 120, 126, 148, 205))

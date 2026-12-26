@@ -439,11 +439,13 @@ def mouth_line(M):
 
 
 def hand(M, curl=(18, 22, 16), spread=6, thumb=35):
-    """Palm + four fingers copied from one, thumb; fused with a voxel remesh. Local: wrist at 0, fingers to -Z, palm faces +Y."""
+    """Palm + four fingers copied from one, thumb; fused with a voxel remesh. Local: wrist at 0, fingers to -Z, palm faces +Y, thumb on -X (arm() mirrors X for the right).
+    At rest the wrist turns +75 deg (left) / -75 (right): palm to the thigh, thumb forward."""
+    tip = lambda t: math.sqrt(max(.06, 1 - max(0, (t - .82) / .18) ** 2))   # rounded fingertips
     P = [sweep("h", [(0, 0, .06), (0, 0, -.02), (.004, .0, -.10), (.0, 0, -.20), (0, .0, -.265)], [.078, .085, .118, .125, .10], 14, None, 1,
                section=[(cos(2 * pi * i / 14) * .50, sin(2 * pi * i / 14)) for i in range(14)])]
     for i, L in enumerate((.92, 1.02, .96, .78)):
-        x = (i - 1.5) * .056
+        x = (i - 1.5) * .061
         a = rad((i - 1.5) * spread)
         p, d, bend = V((x, 0, -.245)), 0, 0
         pts = [p.copy()]
@@ -451,11 +453,11 @@ def hand(M, curl=(18, 22, 16), spread=6, thumb=35):
             bend += rad(curl[k])
             p = p + V((sin(a), sin(bend), -cos(bend))) * seg * L
             pts.append(p.copy())
-        P.append(sweep("f", catmull(pts, 3), lambda t: .037 * (1 - .22 * t), 10, None, 1))
+        P.append(sweep("f", catmull(pts, 6), lambda t: .0335 * (1 - .15 * t) * tip(t), 12, None, 1))
     t0 = V((-.085, .01, -.075))
     b = rad(thumb)
     pts = [t0, t0 + V((-.06 * sin(b) - .02, .03, -.055)), t0 + V((-.115 * sin(b) - .03, .05, -.115)), t0 + V((-.12 * sin(b) - .03, .065, -.165))]
-    P.append(sweep("t", catmull(pts, 3), lambda t: .046 * (1 - .2 * t), 10, None, 1))
+    P.append(sweep("t", catmull(pts, 6), lambda t: .044 * (1 - .2 * t) * tip(t), 12, None, 1))
     for o in P:
         bake_mod(o)
     h = join(P, "Hand")
@@ -657,10 +659,10 @@ def buckle(M):
 
 
 POSES = {
-    "idle": dict(L=dict(sh=(-6, -11, 0), el=(-24, 0, 0), wr=(0, 0, -70)), R=dict(sh=(-4, 11, 0), el=(-20, 0, 0), wr=(0, 0, 70))),
+    "idle": dict(L=dict(sh=(-6, -11, 0), el=(-24, 0, 0), wr=(0, 0, 75)), R=dict(sh=(-4, 11, 0), el=(-20, 0, 0), wr=(0, 0, -75))),
     # right arm waves, left thumb holds the bag strap
-    "wave": dict(L=dict(sh=(-6, -12, 0), el=(-26, 0, 0), wr=(0, 0, -70)),
-                 R=dict(sh=(-12, 78, 0), el=(0, 88, 0), wr=(0, 8, 0), hand=dict(curl=(4, 5, 5), spread=10, thumb=60))),
+    "wave": dict(L=dict(sh=(-6, -12, 0), el=(-26, 0, 0), wr=(0, 0, 75)),
+                 R=dict(sh=(-12, 78, 0), el=(0, 88, 0), wr=(0, 8, 180), hand=dict(curl=(4, 5, 5), spread=10, thumb=60))),
 }
 
 
