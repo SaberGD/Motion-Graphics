@@ -1,0 +1,61 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Inter;src:url(Inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:720px;height:1280px;overflow:hidden;font-family:Inter;font-weight:500}
+#s{position:relative;width:720px;height:1280px;overflow:hidden}
+.light{background:radial-gradient(420px 260px at 96% 2%,#f9c6c5,transparent),radial-gradient(420px 260px at 2% 99%,#f9cccb,transparent),linear-gradient(158deg,#f9d3d1 0%,#f8e6e4 17%,#f8dedd 30%,#f7e9e8 44%,#f8e4e3 55%,#f9dadb 68%,#f7e7e6 82%,#f9d8d7 100%)}
+.dark{background:linear-gradient(180deg,#111 0%,#151313 25%,#2e1b1b 50%,#813739 75%,#bf3b3c 100%)}
+.a{position:absolute}.c{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.w{background:#fff;color:#111}.r{background:linear-gradient(90deg,#ff7a7a,#fa2024);color:#fff}
+</style><div id=s></div><script>
+const S=document.getElementById('s');
+const box=(x,y,w,h,cls='',css='',inner='')=>`<div class="a c ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${inner}</div>`;
+const svg=i=>`<svg class=a style="left:0;top:0" width=720 height=1280 viewBox="0 0 720 1280">${i}</svg>`;
+const circ=(x,y,r,f)=>`<circle cx=${x} cy=${y} r=${r} fill="${f}"/>`;
+const star=(x,y,r,rot=0,f='#fa0000',extra='')=>`<path transform="translate(${x} ${y}) rotate(${rot}) scale(${r})" d="M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z" fill="${f}" ${extra}/>`;
+const arrow=(x,y,s,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" stroke="#fa0000" stroke-width=.4 stroke-linecap=round stroke-linejoin=round fill=none><path d="M0 1V-1M-.85-.15L0-1L.85-.15"/></g>`;
+const cursor=(x,y,s=1)=>`<g transform="translate(${x} ${y}) rotate(-22) scale(${s})"><path d="M5 5L5 41L14 33L20 49L29 45L22 30L34 29Z" fill="#5b2a6b"/><path d="M0 0L0 36L9 28L15 44L24 40L17 25L29 24Z" fill="url(#cg)" stroke="#fff" stroke-width=1.5 /></g><defs><linearGradient id=cg x1=0 y1=0 x2=1 y2=1><stop stop-color="#ffb199"/><stop offset=.6 stop-color="#f2555a"/><stop offset=1 stop-color="#c98be0"/></linearGradient></defs>`;
+const waves=(x,y,r)=>{let o=circ(x,y,r,'#fff');[.45,.8,.6,.85,.5].forEach((h,i)=>{o+=`<rect x=${x+(i-2)*r*.33-r*.11} y=${y-h*r} width=${r*.22} height=${2*h*r} rx=2 fill="#111"/>`});return o};
+const starC=(x,y,r,rot=0)=>circ(x,y,r,'#fff')+star(x,y,r*.68,rot,'#111');
+// original illustrations
+function city(x,y,w,h,r=16,n=9){let o='',seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const u=w/(n*1.45);
+ for(let i=0;i<n*2;i++)o+=`<path d="M${-w} ${i*u-h*.6}L${w*2} ${i*u+h*.55}M${w*2} ${i*u-h*.9}L${-w} ${i*u+h*.8}" stroke="#777" stroke-width=.8 />`;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(R()<.12)continue;const cx=w/2+(i-j)*u*.86,cy=h*.2+(i+j)*u*.46,t=u*(.4+R()*1.5),a=u*.74,b=u*.4;
+ o+=`<path d="M${cx-a} ${cy}L${cx} ${cy+b}V${cy+b-t}L${cx-a} ${cy-t}Z" fill="#8e8e8e"/><path d="M${cx+a} ${cy}L${cx} ${cy+b}V${cy+b-t}L${cx+a} ${cy-t}Z" fill="#bdbdbd"/><path d="M${cx} ${cy+b-t}L${cx+a} ${cy-t}L${cx} ${cy-b-t}L${cx-a} ${cy-t}Z" fill="#f1f1f1"/>`}
+ return box(x,y,w,h,'',`background:#000;border-radius:${r}px;overflow:hidden`,`<svg width=${w} height=${h}>${o}</svg>`)}
+const ui=(w,h,hue)=>`<div style="width:${w}px;height:${h}px;background:#fff;border-radius:14px;overflow:hidden;flex:none"><div style="height:34%;background:linear-gradient(120deg,${hue})"></div><div style="display:flex;gap:4%;padding:6%">${('<div style="flex:1;height:'+h*.2+'px;border-radius:8px;background:#ececec"></div>').repeat(3)}</div><div style="margin:0 6%;height:5%;width:60%;background:#333;border-radius:9px"></div><div style="margin:4% 6%;height:4%;background:#ddd;border-radius:9px"></div></div>`;
+const uiCard=(x,y,w,r,css='')=>box(x,y,w,w,'',`background:#141414;border-radius:${r}px;overflow:hidden;${css}`,`<div style="transform:rotate(33deg);display:grid;grid-template-columns:repeat(3,auto);gap:16px">${['#e33,#711','#ffd0c8,#e55','#222,#c22','#f7a,#e22','#c11,#411','#eee,#f88','#322,#e44','#fbb,#d33','#900,#f55'].map(c=>ui(w*.5,w*.42,c)).join('')}</div>`);
+const laptop=(x,y,w)=>box(x,y,w,w,'',`background:linear-gradient(180deg,#3d3d3d 0,#1b1b1b 52%,#8a8a8a 70%,#666 100%);border-radius:14px;overflow:hidden`,`<svg width=${w} height=${w} viewBox="0 0 100 100"><path d="M3 28L56 26L52 80L3 82Z" fill="#111"/><path d="M5 30L54 28.5L50.5 77L5 79Z" fill="#fff"/><path d="M5 30L54 28.5L53 48L5 50Z" fill="#c01818"/><circle cx=40 cy=38 r=7 fill="#ff8a80"/><path d="M10 36h16M10 41h11" stroke="#fff" stroke-width=2 /><circle cx=36 cy=63 r=6 fill="none" stroke="#f33" stroke-width=3.4 /><path d="M9 57h16M9 62h12M9 67h15M9 72h9" stroke="#bbb" stroke-width=1.6 /><path d="M61 27L90 31L97 80L66 84Z" fill="#111"/><path d="M63 29.5L88.5 33L95 78L67.5 81.5Z" fill="#f6f1ea"/><path d="M63 29.5L88.5 33L90 46L64.5 45Z" fill="#7a1111"/><path d="M69 52h18M69 58h19M70 64h19M70 70h20" stroke="#caa" stroke-width=2 /><path d="M0 82L54 80L62 88L4 93Z" fill="#0c0c0c"/><path d="M66 84L100 80V88L72 92Z" fill="#0c0c0c"/></svg>`);
+const rays=()=>{const L=[[-118,250,415,10,1],[-78,175,350,9,2],[-52,185,430,3,0],[-32,235,460,20,3],[-16,330,470,12,4],[-5,262,470,5,4],[4,262,420,3,0],[24,265,560,24,4],[46,215,560,5,5],[68,220,440,3,0],[97,195,420,6,6],[124,215,390,10,2],[152,190,400,8,6],[176,285,480,10,4],[204,330,460,14,4],[219,245,460,3,0]];
+ return L.map(([d,a,b,w,k],i)=>{const t=d*Math.PI/180,x=360,y=636,p=q=>[x+Math.cos(t)*q,y+Math.sin(t)*q],[x1,y1]=p(a),[x2,y2]=p(b);const g={0:['#fff','#fff'],1:['#6b6361','#f00'],2:['#f00','#ddd'],3:['#7a6a68','#f22'],4:['#f00','#f00'],5:['#f33','#e9b0b0'],6:['#e02020','#5c5250']}[k];
+ return `<defs><linearGradient id=g${i} gradientUnits=userSpaceOnUse x1=${x1} y1=${y1} x2=${x2} y2=${y2}><stop stop-color="${g[0]}"/><stop offset=1 stop-color="${g[1]}"/></linearGradient></defs><path d="M${x1} ${y1}L${x2} ${y2+.01}" stroke="url(#g${i})" stroke-width=${w} stroke-linecap=round />`}).join('')};
+const rail=(kx)=>box(26,924,668,18,'','background:#111;border-radius:9px')+svg(circ(kx,933,7,'#9be22a')+cursor(kx+2,928,.95));
+const lines=box(-5,397,730,2,'','background:#222')+box(-5,884,730,2,'','background:#222');
+const T=(t,y,size,col,x=360)=>box(x-360,y-size,720,size*2,'',`font-size:${size}px;color:${col};letter-spacing:-.01em`,t);
+const K={
+K01:['light',()=>box(72,599,578,82,'','background:#111;border-radius:41px')+svg(circ(123,640,37,'#fa0000'))],
+K02:['light',()=>box(42,440,651,385,'','background:#f4f4f4')+box(42,440,651,20,'','background:#dcdcdc')+svg(circ(56,450,4,'#e00')+circ(68,450,4,'#e00')+circ(80,450,4,'#e00'))+box(141,609,455,49,'w','border-radius:25px')+T('Designs that guide you right',633,25,'#111',366)+svg(circ(571,633,22,'#fa0000')+cursor(574,632,.95))],
+K03:['dark',()=>box(87,600,268,78,'w','border-radius:24px;font-size:60px;letter-spacing:-.01em','Not just')+box(366,601,66,80,'w','border-radius:26px')+box(441,602,208,78,'r','border-radius:20px;font-size:58px','work')+svg(arrow(399,641,20))],
+K04:['dark',()=>box(250,535,232,69,'w','border-radius:22px;font-size:52px;letter-spacing:-.01em','Not just')+box(330,611,72,59,'w','border-radius:24px')+box(274,678,184,69,'r','border-radius:18px;font-size:50px','pixels')+svg(arrow(366,640,17,90))],
+K05:['dark',()=>svg(circ(423,584,53,'#fff')+circ(298,696,53,'#fff')+star(360,637,66,-14))],
+K06:['light',()=>svg(star(360,640,112,8))],
+K07:['light',()=>T('Ideas',641,92,'#111')+svg(star(206,602,36,10)+star(470,672,23,-10))],
+K08:['light',()=>T('That perform',648,54,'#111')],
+K09:['light',()=>uiCard(128,409,464,30)],
+K10:['light',()=>svg(`<path d="M120 270L690 398Q730 408 706 442L590 960Q576 994 540 984L28 850Q-8 838 12 800L70 310Q78 262 120 270Z" fill="#949494" stroke="#949494" stroke-width=20 stroke-linejoin=round /><path d="M44 520H676V750H44Z" fill=none stroke="#f1eeec" stroke-width=5 /><rect x=30 y=506 width=28 height=28 fill="#f1eeec"/><rect x=30 y=736 width=28 height=28 fill="#f1eeec"/>`+[520,750].map(y=>`<rect x=620 y=${y-15} width=56 height=30 fill="#fa0000"/><rect x=638 y=${y-15} width=20 height=30 fill="#111"/><rect x=676 y=${y-14} width=16 height=28 fill="#f1eeec"/>`).join(''))+T('Saber Group',635,96,'#f1eeec')],
+K11:['light',()=>svg('<path d="M-20 700Q60 735 140 735" stroke="#8d2f33" stroke-width=110 fill=none />')+box(111,351,500,585,'','background:#fff;border-radius:34px;overflow:hidden',
+ box(0,46,230,142,'','background:linear-gradient(135deg,#ffd9c9,#f0705c);border-radius:0 14px 14px 0','<svg width=230 height=142><circle cx=80 cy=75 r=42 fill="#8b1010"/><circle cx=138 cy=75 r=42 fill="#fff" opacity=.75 /></svg>')
+ +uiCard(312,42,142,8,'height:122px')+box(0,192,108,88,'','background:linear-gradient(#a9c0dd,#dfe8f2)','<svg width=108 height=88><path d="M10 88L45 25L70 60L85 40L108 88Z" fill="#1d1d28"/></svg>')
+ +box(118,214,262,150,'','background:#f2f2f2;border-radius:10px','<svg width=262 height=150><path d="M20 70L125 45L130 125L35 140Z" fill="#fff" stroke="#ccc"/><path d="M125 45L235 25L245 100L130 125Z" fill="#fff" stroke="#ccc"/><path d="M32 78L75 68L80 98L38 108Z" fill="#c22"/><path d="M140 55L185 47L190 82L143 92Z" fill="#333"/><path d="M195 46L225 40L230 72L199 80Z" fill="#e99"/></svg>')
+ +city(0,434,214,126,10,8)+box(306,470,194,115,'','background:#fbf5e4','<svg width=194 height=115><circle cx=28 cy=28 r=9 fill="#111"/><circle cx=28 cy=54 r=9 fill="#fa0000"/><circle cx=28 cy=80 r=9 fill="#ff9d8f"/><path d="M50 28h40M50 54h32M50 80h38" stroke="#bbb" stroke-width=4 /><path d="M120 85L145 30L170 85M129 66H161" stroke="#111" stroke-width=8 fill=none /></svg>')
+ +[[52,196],[344,178],[0,284],[194,372],[58,566]].map(([x,y])=>box(x,y,84,17,'','background:#e00000;border-radius:9px')).join(''))],
+K12:['dark',()=>''],
+K13:['dark',()=>svg(rays())+T('Motion that',598,70,'#fff')+box(235,653,250,66,'r','border-radius:18px;font-size:54px','connects')+svg(cursor(355,718,1.15))],
+K14:['light',()=>''],
+K15:['light',()=>lines+laptop(117,409,466)+rail(646)],
+K16:['light',()=>lines+laptop(-452,409,466)+city(38,409,466,466)+box(525,409,300,466,'','background:#e3e3e3;border-radius:14px')+box(525,450,300,34,'','background:#fff;border:3px solid #222')+box(525,484,300,10,'','background:#e00000')+box(535,494,300,350,'','background:#fafaff;border:3px solid #222')+rail(106)],
+K17:['dark',()=>svg(starC(65,587,29)+waves(650,684,29)+star(345,690,11,0,'#fff'))+box(105,558,231,59,'w','border-radius:14px;font-size:33px;letter-spacing:-.01em','For creators')+box(336,654,275,59,'w','border-radius:14px;font-size:33px;letter-spacing:-.01em','For businesses')],
+K18:['dark',()=>svg(circ(396,590,27,'#fff')+starC(420,664,27,20)+circ(340,690,27,'#fff')+waves(316,618,27))],
+K19:['light',()=>box(255,500,210,210,'','border-radius:30px;overflow:hidden','<img src="../../../explainers/assets/kit/logos/saber-group-academy-square-original.png" width=210 height=210>')+T('portal.sabergroupacademy.com',808,27,'#111')],
+};
+window.KEYS=Object.keys(K);window.show=k=>{S.className=K[k][0];S.innerHTML=K[k][1]()};show(location.hash.slice(1)||'K01');
+</script>

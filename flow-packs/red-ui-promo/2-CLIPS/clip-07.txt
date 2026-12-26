@@ -1,0 +1,7 @@
+CLIP 07 of 15 | 9:16 | 3 seconds | START FRAME: K08.png | END FRAME: K09.png
+STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
+[0-0.8s] The words "That perform" collapse into a small black rounded square in the center.
+[0.8-2.2s] The black square scales up quickly into a large rounded card, while tilted white website layouts slide diagonally inside it.
+[2.2-3s] The card overshoots slightly, settles, and the layouts keep drifting slowly.
+AUDIO: bassy pop. No music.
+KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.

@@ -1,0 +1,8 @@
+CLIP 10 of 15 | 9:16 | 4 seconds | START FRAME: K12.png | END FRAME: K13.png
+STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
+[0-1s] Red, white and grey rounded lines burst outward from the center in all directions, like a firework, starting short and growing long.
+[1-1.8s] The white words "Motion that" scale up from tiny in the center.
+[1.8-2.5s] A red pill grows open underneath and shows "connects".
+[2.5-4s] A small glossy coral arrow cursor glides in from the right and touches the bottom of the pill. The lines rotate very slowly.
+AUDIO: punchy impact at the start, soft click at the end. No music.
+KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.

@@ -1,0 +1,7 @@
+CLIP 15 of 15 | 9:16 | 5 seconds | START FRAME: K14.png | END FRAME: K19.png
+STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
+[0-0.6s] The logo tile appears large in the center and scales down smoothly to its final size.
+[0.6-2s] The web address types in underneath, letter by letter.
+[2-5s] Everything holds, with the background gradient drifting very slowly. The logo stays perfectly sharp and undistorted.
+AUDIO: one deep final hit fading out. No music.
+KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.

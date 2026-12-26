@@ -1,0 +1,7 @@
+CLIP 02 of 15 | 9:16 | 3 seconds | START FRAME: K02.png | END FRAME: K03.png
+STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
+[0-1s] The browser window is pushed up as a giant white rounded tile with a thick red up-arrow rises from the bottom and fills the whole frame.
+[1-2.2s] The giant tile shrinks quickly toward the center, revealing the dark gradient background behind it.
+[2.2-3s] As the tile lands small in the middle, a white pill "Not just" pops out to its left and a red pill "work" pops out to its right, with a tiny bounce.
+AUDIO: deep whoosh, then two soft pops. No music.
+KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.
