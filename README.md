@@ -39,3 +39,6 @@ Scenes built while studying the Crossmind Studio Blender playlists, one script p
 ```bash
 blender -b --python blender/character.py -- --view full --samples 64
 ```
+
+### CGI banner ad (`blender/ad_banner/`)
+A Saber Group banner unrolls down a real facade. The "footage" is a virtual phone camera inside a real panorama ([Piazza Bologni](https://polyhaven.com/a/piazza_bologni), Poly Haven, CC0), so the 3D match is exact. `shot.py` holds the measurements, camera move and cloth motion; `scene.py` renders the CG layer, `comp.py` puts it on the photo, `sound.py` synthesises the sound. Download the panorama to `blender/assets/` first (`piazza_bologni_8k.jpg` tonemapped, `piazza_bologni_2k.hdr`).

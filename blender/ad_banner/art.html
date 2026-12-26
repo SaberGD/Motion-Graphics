@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;font-weight:700;src:url(../../explainers/assets/kit/fonts/Cairo-Bold.ttf)}
+body{margin:0;width:1720px;height:1880px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#d31b22 0,#a30f16 42%,#5d070b 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff12 3px,transparent 3px),linear-gradient(90deg,#ffffff12 3px,transparent 3px);background-size:107px 107px}
+canvas{position:absolute;left:330px;top:80px}
+.maro{position:absolute;right:70px;bottom:10px;height:800px;filter:drop-shadow(0 0 60px #ff8a3c88) drop-shadow(0 20px 40px #0008)}
+.t{position:absolute;left:90px;bottom:170px;width:900px;direction:rtl;text-align:right;font:700 158px/1.3 Cairo;color:#fff}
+.t b{color:#ffb31a}
+.hem{position:absolute;inset:0;border:16px solid #3a0406;box-sizing:border-box}
+</style><div class="grid"></div><canvas id="c" width="1060" height="1000"></canvas>
+<img class="maro" src="../../explainers/assets/maro/body-wave.webp"><div class="t">التزامك…<br><b>هو شهادتك</b></div><div class="hem"></div>
+<script>
+// lift the logo off its dark gradient: alpha from brightness, keep the orange tab
+const i=new Image();i.src="../../explainers/assets/kit/logos/saber-group-academy-square-original.png";
+i.onload=()=>{const k=document.createElement("canvas");k.width=k.height=1080;const x=k.getContext("2d");x.drawImage(i,0,0);
+const d=x.getImageData(0,0,1080,1080),p=d.data;for(let n=0;n<p.length;n+=4){const a=Math.min(1,Math.max(0,(p[n]-105)/120));p[n+3]=255*a}
+x.putImageData(d,0,0);document.getElementById("c").getContext("2d").drawImage(k,165,190,750,730,20,0,1020,993);document.title="ok"}
+</script></html>
