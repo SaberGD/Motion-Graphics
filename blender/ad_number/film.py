@@ -74,6 +74,7 @@ if COLOUR:
         l.new(ramp.outputs[0], mix.inputs[0]); l.new(src, mix.inputs[1]); l.new(gb.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], add.inputs[0]); l.new(em.outputs[0], add.inputs[1]); l.new(add.outputs[0], out_.inputs[0])
     N047 = TAGS[0, 0]; back = rbox_("Card on", (.86, .036, .50), .04, mat("Card on", "#c3161c", rough=.5)); back.parent = N047; back.location.y = .012; tex_plane("Name", "name.png", .78, .468, N047, (0, .034, 0), .5, flip=True)
     MR = maro.build("point"); GLOW = null("Maro light", (0, -.9, 1.6), MR["root"]); L_ = D.lights.new("Maro light", "POINT"); L_.color, L_.shadow_soft_size = (1, .42, .12), .7; lo = D.objects.new("Maro light", L_); C.collection.objects.link(lo); lo.parent = GLOW; lo.visible_glossy = lo.visible_camera = False
+LENS = [o for o in H["root"].children_recursive if o.type == "MESH" and any(sl.material == H["M"]["lens"] for sl in o.material_slots)] if COLOUR else []   # glass would throw a solid shadow on his eyes (caustics are off)
 FC = []
 if SHOT == "D":
     for i in range(3):
@@ -171,6 +172,7 @@ def frame(f):
     if SHOT == "E": set_(H["head"], f, rotation_euler=_)
     set_(L_, f, energy=170 * (1 - .5 * hit)); fl = T.pop(t, T.FLIP, .55, 1.3); set_(N047, f, rotation_euler=(0, 0, R(540 * fl)), scale=(1 + .35 * sin(math.pi * np.clip((t - T.FLIP) / .5, 0, 1)),) * 3, location=(0, -.66 - .25 * sin(math.pi * np.clip((t - T.FLIP) / .5, 0, 1)), 2.02 + (.30 * max(0., sin(math.pi * np.clip((t - 7.85) / .42, 0, 1))) if SHOT == "C" else hop)))
     set_(wave, f, scale=(max(.02, 5.2 * e(t, T.WAVE - .1, T.WAVE + .95)),) * 3)
+    for o in LENS: o.visible_shadow = SHOT == "C" and wave.scale.x < 1.25; o.keyframe_insert("visible_shadow", frame=f)      # his eyes light up as the wave passes them
     for i, c in enumerate(FC): v = T.pop(t, T.CARDS[i], .5, 1.6); set_(c, f, scale=(max(.001, v),) * 3, rotation_euler=(R(3 * sin(1.3 * t + i)), R((-1) ** i * -1.6 + 14 * (1 - v)), R(5 * sin(.9 * t + 2 * i))))
     if SHOT == "E":
         k = o_(t, 13.55, T.CERT, 2.2); fl = 1 - k; set_(CT, f, location=(.35 * sin(5 * fl) * fl, -.93, 7.6 + (1.93 - 7.6) * k + hop), rotation_euler=(R(-8 * k + 25 * fl * sin(6 * fl)), R(16 * sin(7 * fl) * fl), R(20 * sin(5 * fl) * fl)))
@@ -180,6 +182,7 @@ def frame(f):
 if arg("--es", 1):                                                  # small glows are seen, not sampled as lamps
     for m in D.materials: m.cycles.emission_sampling = "NONE"
 for f in range(0, NF + 2): frame(f)
+if LENS and SHOT == "C": print("T eyes open at frame", next(f for f in range(1, NF) if T.ease(t0 + (f - 1) / T.FPS, T.WAVE - .1, T.WAVE + .95) * 5.2 >= 1.25), len(LENS), "lenses")
 if COLOUR: blink([o for o in H["root"].children_recursive], [round((b - t0) * T.FPS) + 1 for b in (5.9, 7.72, 8.8, 10.3, 12.6, 14.0, 15.6) if t0 < b < t1])
 a, b = (arg("--frames", f"1-{NF}").split("-") + [None])[:2]; out_d = arg("--out", "."); os.makedirs(out_d, exist_ok=True); step = arg("--step", 1); s = S_
 s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 95

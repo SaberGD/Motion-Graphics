@@ -104,6 +104,7 @@ gl.inputs["Type"].default_value = "Bloom"; gl.inputs["Threshold"].default_value 
 | 8 samples + OpenImageDenoise (على CPU) | كفاية للكارتون. على GPU استخدم 48 |
 | `use_persistent_data = True` | أول فريم بس هو البطيء |
 | إلغاء motion blur | بيوفر حوالي 20%، بس الحركة السريعة بتتقطع |
+| قفل الـ caustics | أسرع، بس الزجاج بيرمي ضل أسود على اللي وراه (عيون ورا نضارة). الحل: `lens.visible_shadow = False` |
 
 - `--gpu 1` بيشغّل كارت الشاشة (Metal / OptiX / CUDA…)، وبيقف بخطأ لو مالقاش كارت بدل ما يرندر على الـ CPU في صمت. **مااتجربش على GPU لسه.**
 - قيس فريم واحد بالجودة النهائية واضربه في عدد الفريمات **قبل** ما تدي ميعاد.
