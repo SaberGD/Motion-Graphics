@@ -3,3 +3,6 @@ node_modules/
 __pycache__/
 explainers/*/build/
 explainers/*/_page.html
+blender/assets/
+*.blend
+*.blend1
