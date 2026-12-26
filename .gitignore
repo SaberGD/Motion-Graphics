@@ -6,3 +6,4 @@ explainers/*/_page.html
 blender/assets/
 *.blend
 *.blend1
+blender/__pycache__/

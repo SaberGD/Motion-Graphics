@@ -32,3 +32,10 @@ Four reels with the funk bed ("Radio Feelings"): beat 1 from 4:19.6, beat 2 from
 | `reel2_newhook_beat2.mp4` | alternate hook | beat 2 |
 
 `make_timing.py` snaps punch-ins and mid-shot cutaway transitions to the beat grid (cuts in the footage stay put) and adds zoom "hits" where the track lifts. `assemble_music.sh` mixes the untouched voice (gain only) + SFX + music ducked under the voice, master ≈ −14 LUFS.
+
+## Blender practice (`blender/`)
+Scenes built while studying the Crossmind Studio Blender playlists, one script per lesson, driven by Python in Blender 5.2. Study notes (Arabic): [`blender/NOTES.md`](blender/NOTES.md). Images and loops: `blender/renders/`.
+
+```bash
+blender -b --python blender/character.py -- --view full --samples 64
+```

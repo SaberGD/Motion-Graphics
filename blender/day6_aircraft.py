@@ -257,10 +257,10 @@ def aircraft(M):
     put(pil, (0, CY + .10, .50), (0, 0, 0), .40)
     # scarf tail streaming in the slipstream (shape keys animate it later)
     ft = sweep("Scarf stream", catmull([(-.12, CY + .20, .70), (-.24, CY + .50, .90), (-.30, CY + 1.0, 1.02), (-.30, CY + 1.55, 1.04), (-.36, CY + 2.15, 1.14)], 10), lambda t: .085 + .035 * t, 16, M["scarf"], 1,
-               section=[(cos(2 * pi * i / 16) * .18, sin(2 * pi * i / 16)) for i in range(16)], up=(0, 0, 1))
+               section=[(cos(2 * pi * i / 16) * .18, sin(2 * pi * i / 16)) for i in range(16)], up=(1, 0, .45))
     A(ft); A(pil)
     parts += H + T + sc + [hd]
-    ctl.update(pilot=pil, head=hd, scarf=ft)
+    ctl.update(pilot=pil, head=hd, scarf=ft, face=H)
     for o in parts:
         if o.parent is None:
             o.parent = root
@@ -312,7 +312,7 @@ def cloud_mesh(seed, m):
     return o
 
 
-def sky(hor="#c4e2da", zen="#1f7288"):
+def sky(hor="#a5d6d8", zen="#176a86"):
     w = D.worlds.new("Sky"); C.scene.world = w; w.use_nodes = True
     t = w.node_tree; nn = t.nodes
     bg = next(x for x in nn if x.type == "BACKGROUND")
@@ -329,7 +329,7 @@ def cloud_mat(hor):
     m = D.materials.new("Cloud"); n = N(m)
     d = n.add("CameraData").outputs["View Distance"]
     f = n.rng(d, 22., 110., 0., .95)
-    n.p(Base_Color="#ffffff", Roughness=1., Specular_IOR_Level=0., Subsurface_Weight=.35, Subsurface_Scale=.5, Subsurface_Radius=(1, .9, .8))
+    n.p(Base_Color="#ffffff", Roughness=1., Specular_IOR_Level=0., Emission_Color="#bfe0e6", Emission_Strength=.10)   # cheap stand-in for light bouncing inside a cloud
     out = next(x for x in m.node_tree.nodes if x.type == "OUTPUT_MATERIAL")
     b = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
     em = n.add("Emission", Color=hor, Strength=1.)
@@ -378,5 +378,5 @@ if __name__ == "__main__":
         camera((-5, 5.5, 6), (0, 0, 0), lens=42)
     elif v == "pilot":
         camera((-2.2, -3.0, 1.9), (0, .45, .95), lens=60)
-    cycles(128, (1600, 900))
+    cycles(64, (1600, 900))
     render("day6_aircraft" + ("" if v == "hero" else "_" + v))

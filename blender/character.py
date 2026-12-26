@@ -1,5 +1,5 @@
 """Animated-character series: a stylised kid built part by part (head, body, clothes, props), then shaded.
-Front is -Y, floor is z=0, about 5 units tall.   --view full|face|back|clay"""
+Front is -Y, floor is z=0, about 5 units tall.   --view full|face|clay|turn"""
 import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -239,7 +239,7 @@ def head(M):
             tag(l, "paint", lambda p: (.3, 0, 0))
             if up:                                                         # shape key: upper lid slides down over the eye
                 l.shape_key_add(name="Basis")
-                sk = l.shape_key_add(name="blink")
+                sk = l.shape_key_add(name="blink"); sk.value = 0             # new keys start at 1
                 for i in range(9):
                     for j in range(25):
                         b = rad(-88 + 176 * j / 24)
@@ -251,7 +251,7 @@ def head(M):
                 pts = [V((.29 * sin(b), -.29 * cos(b) * cos(rad(40 * cos(b) ** .7)), .29 * cos(b) * sin(rad(40 * cos(b) ** .7)))) for b in [rad(-76 + 152 * j / 24) for j in range(25)]]
                 la = sweep("Lashes", pts, lambda t, s=s: .010 + .020 * sin(pi * t) ** .6 * (.7 + .5 * (t if s > 0 else 1 - t)), 8, M["lash"], 1)
                 la.shape_key_add(name="Basis")
-                sk = la.shape_key_add(name="blink")
+                sk = la.shape_key_add(name="blink"); sk.value = 0
                 for q, v in zip(sk.data, la.data.vertices):
                     k = math.sqrt(max(0, 1 - min(1, abs(v.co.x) / .29) ** 2)) ** .7
                     q.co = Matrix.Rotation(rad(80 * k), 3, "X") @ v.co
@@ -713,7 +713,19 @@ if __name__ == "__main__":
     K = build(arg("--pose", "wave"))
     K["root"].rotation_euler.z = rad(arg("--ang", 0.))
     studio()
-    if arg("--view", "full") == "face":
+    if arg("--view", "full") == "turn":                                    # turntable: the root turns, lights and camera stay
+        camera((0, -15, 3.1), (0, 0, 2.62), lens=78)
+        cycles(20, (720, 900))
+        C.scene.render.use_persistent_data = True
+        C.scene.render.image_settings.file_format = "JPEG"
+        C.scene.render.image_settings.quality = 95
+        for f in range(1, 121):
+            C.scene.render.filepath = os.path.join(arg("--out", RENDERS), f"turn_{f:04d}.jpg")
+            if not os.path.exists(C.scene.render.filepath):
+                K["root"].rotation_euler.z = 2 * pi * (f - 1) / 120
+                bpy.ops.render.render(write_still=True)
+                print("FRAME", f, flush=True)
+    elif arg("--view", "full") == "face":
         camera((1.2, -9, 4.3), (0, 0, 3.95), lens=95, dof=(0, -1, 4), fstop=.6)
         cycles(128, (1080, 1080))
         render("character_face")

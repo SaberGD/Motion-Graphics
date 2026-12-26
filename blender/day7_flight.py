@@ -75,6 +75,7 @@ def animate(a, field):
             d = abs((pos - k + K_ / 2) % K_ - K_ / 2)
             sk.value = max(0, 1 - d)
             sk.keyframe_insert("value", frame=fr + 1)
+    blink(a["face"], (34, 82, 88))
     linear(field, "location", 1, 0, PERIOD)
     return path
 
