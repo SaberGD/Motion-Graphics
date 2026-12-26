@@ -1,6 +1,6 @@
 """Ad "you are not a number", shots A-E.   blender -b --python film.py -- --shot C [--frames 1-120] --samples 14 --out DIR
 Every control is keyed on every frame of its own shot, so motion blur never smears across a cut. Existing frames are skipped."""
-import sys, os, math
+import sys, os, math, time
 ADIR = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(ADIR), ADIR]
 import maro, times as T
 from character import *
@@ -93,7 +93,8 @@ for n, k in dict(Ceiling=("AREA", (0, 8, 15), (0, 8, 0), 1, (.72, .82, 1), 16), 
     light(*k, "LT " + n); LT[n] = D.lights["LT " + n]
 LT["Found"].spot_size, LT["Found"].spot_blend = R(40), .6
 cam = camera((0, -13.5, 3.5), (0, 0, 2.7), lens=50, dof=(0, -.6, 3.2), fstop=.55); 
-S_ = C.scene; S_.render.use_motion_blur = True; S_.render.motion_blur_shutter = .45; cycles(14, (720, 1280)); S_.cycles.denoising_quality = "BALANCED"; S_.render.use_persistent_data = True; glow(1.0, .28, .5)
+S_ = C.scene; S_.render.use_motion_blur = bool(arg("--mb", 1)); S_.render.motion_blur_shutter = .45; cycles(14, (720, 1280)); CY = S_.cycles; CY.denoising_quality = arg("--dn", "FAST"); CY.max_bounces, CY.diffuse_bounces, CY.glossy_bounces, CY.transmission_bounces, CY.transparent_max_bounces = arg("--mbn", 4), arg("--dif", 1), 2, 4, 4
+CY.caustics_reflective = CY.caustics_refractive = False; CY.sample_clamp_indirect = 3.; CY.adaptive_threshold = arg("--thr", .05); CY.adaptive_min_samples = 4; S_.render.use_persistent_data = True; glow(1.0, .28, .5)
 deg = lambda *a: tuple(R(v) for v in a); lerp3 = lambda a, b, k: tuple(x + (y - x) * k for x, y in zip(a, b))
 
 
@@ -162,7 +163,7 @@ def frame(f):
         k = o_(t, .30, 2.45, 3.2); aim(f, lerp3((0, -4.0, 3.15), (0, -17.5, 7.4), k), lerp3((0, 0, 2.95), (0, 5, 2.5), k), 46, 1, t)
         for (r, c), g_ in TAGS.items(): v = T.pop(t, T.STAMP(r, c), .22, 1.2); set_(g_, f, scale=(max(.001, v),) * 3, rotation_euler=(R(-50 * (1 - v)), 0, 0))
     elif SHOT == "B": k = e(t, 2.2, 4.85); x = -11.5 + 11.5 * k; aim(f, (x, -4.3 - .5 * k, 2.35), (x + .9 * (1 - k), 0, 2.42), 38, .6, t)
-    elif SHOT == "C": k = e(t, 5.0, 8.9); aim(f, lerp3((1.0, -15.4, 3.5), (1.15, -13.6, 3.2), k), (1.15, 0, 2.75), 50, 1, t)
+    elif SHOT == "C": k = e(t, 5.0, 8.9); aim(f, lerp3((1.0, -15.4, 3.5), (1.28, -13.8, 3.2), k), (1.28, 0, 2.75), 50, 1, t)
     elif SHOT == "D": k = e(t, 8.6, 13.5); aim(f, lerp3((1.15, -14.6, 3.3), (1.15, -14.0, 3.4), k), (1.15, 0, 3.75), 50, 1, t)
     else: k = e(t, 13.5, 16.0); aim(f, lerp3((1.15, -14.4, 3.4), (1.1, -13.0, 3.1), k), (1.13, 0, 3.05), 50, 1, t)
     if not COLOUR: return
@@ -176,6 +177,8 @@ def frame(f):
         for p, q, v, w, a in CF: d = max(0., t - T.CERT - .02); set_(p, f, location=(q[0] + .3 * sin(2 * d + a[0]), q[1], q[2] - v * d * 1.7), rotation_euler=[float(u) for u in a + w * d])
 
 
+if arg("--es", 1):                                                  # small glows are seen, not sampled as lamps
+    for m in D.materials: m.cycles.emission_sampling = "NONE"
 for f in range(0, NF + 2): frame(f)
 if COLOUR: blink([o for o in H["root"].children_recursive], [round((b - t0) * T.FPS) + 1 for b in (5.9, 7.72, 8.8, 10.3, 12.6, 14.0, 15.6) if t0 < b < t1])
 a, b = (arg("--frames", f"1-{NF}").split("-") + [None])[:2]; out_d = arg("--out", "."); os.makedirs(out_d, exist_ok=True); step = arg("--step", 1); s = S_
@@ -183,5 +186,5 @@ s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 
 for f in range(int(a), int(b or a) + 1, step):
     p = os.path.join(out_d, f"{SHOT}_{f:04d}.jpg")
     if os.path.exists(p): continue
-    s.frame_set(f); s.render.filepath = p + ".part.jpg"; bpy.ops.render.render(write_still=True); os.replace(p + ".part.jpg", p)
+    T0 = time.time(); s.frame_set(f); T1 = time.time(); s.render.filepath = p + ".part.jpg"; bpy.ops.render.render(write_still=True); os.replace(p + ".part.jpg", p); print(f"T {SHOT}{f} eval {T1 - T0:.1f} render {time.time() - T1:.1f}", flush=True)
 print("DONE", SHOT)
