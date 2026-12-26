@@ -177,10 +177,32 @@ def world(color="#000000", strength=1.):
     bg.inputs[0].default_value, bg.inputs[1].default_value = srgb(color), strength
 
 
+def gpu():
+    """--gpu 1: render on the graphics card (Metal, OptiX, CUDA, HIP, oneAPI: first that has a device). Fails loudly instead of silently using the CPU."""
+    pr = C.preferences.addons["cycles"].preferences
+    for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
+        try:
+            pr.compute_device_type = kind
+        except TypeError:
+            continue
+        pr.get_devices()
+        ds = [d for d in pr.devices if d.type == kind]
+        if ds:
+            for d in pr.devices:
+                d.use = d.type == kind
+            C.scene.cycles.device = "GPU"
+            C.scene.cycles.denoising_use_gpu = True
+            print("GPU", kind, [d.name for d in ds], flush=True)
+            return
+    sys.exit("--gpu 1 was asked for but no GPU was found")
+
+
 def cycles(samples=96, res=(1280, 720), look="AgX - Medium High Contrast", exposure=0.):
     s = C.scene
     s.render.engine = "CYCLES"
     s.cycles.samples = arg("--samples", samples)
+    if arg("--gpu", 0):
+        gpu()
     s.cycles.use_denoising = True
     s.cycles.use_adaptive_sampling = True
     s.render.resolution_x, s.render.resolution_y = res
