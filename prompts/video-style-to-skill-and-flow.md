@@ -4,7 +4,7 @@ You are a senior motion-graphics director, video forensic analyst, and AI-skill 
 I am giving you a short vertical video (about 20-90 seconds). Reverse-engineer it so precisely that an agent that has never seen it can recreate its look, motion and pacing. Deliver two things from ONE analysis:
 
 - **OUTPUT A: SKILL.** A reusable skill package for Claude or any other AI tool. It turns any new idea, script or voiceover into a video in this style.
-- **OUTPUT B: FLOW PACK.** Prompts I paste into the Google Flow Agent (model: Omni Flash) so it generates a matching video as a series of clips, each 10 seconds or shorter.
+- **OUTPUT B: FLOW PACK.** Prompts I paste into the Google Flow Agent (model: Omni Flash) in **Ingredients to Video** mode, so it generates a matching video as a few clips, each 10 seconds or shorter.
 
 # MY SETTINGS (a blank line means: use the default)
 - OUTPUTS: both                     (skill / flow / both)
@@ -77,45 +77,52 @@ I am giving you a short vertical video (about 20-90 seconds). Reverse-engineer i
 
 # PHASE 3: OUTPUT B, THE FLOW PACK
 
-## 3.1 Split into clips
-- Every clip is a whole number of seconds from 3 to MAX CLIP LENGTH. Use as many clips as the video needs.
-- Cut only on scene changes or sentence ends, never mid-word or mid-animation. Put short neighboring scenes together in one clip.
-- If the real length is fractional, round the generated length up and give the trim point.
-- Show the plan: clip # | source time | generated length | trim to | scenes covered | spoken words. The trimmed lengths must add up to the target duration.
+Flow mode: **Ingredients to Video**. Each clip gets up to 6 reference images (ingredients) and the prompt says when each one appears. Do not use start or end frames: Flow treats them as a separate mode. This allows long clips that contain several scenes, so the video needs few clips.
 
-## 3.2 Reference images
-Give image prompts for 2-4 style references to generate BEFORE any video: a style frame, each recurring character or object on a plain background, and a clean background plate. Name them `ref_style`, `ref_character`, `ref_background`. State which refs each clip uses.
+## 3.1 Split into clips
+- Aim for clips of 7-10 seconds with 2-5 scenes each. Every clip is a whole number of seconds from 3 to MAX CLIP LENGTH. Use as few clips as the content allows.
+- Ingredients do not lock the first and last frame, so clips will not join perfectly in the middle of a shot. Cut where a mismatch is invisible: a hard cut, a full-color or empty frame, or a fast blur. Never cut mid-word.
+- Generate slightly slower than the source (about 1.1-1.8x its length) and speed it up in editing. Fast motion comes out cleaner this way.
+- Show the plan: clip # | source time | generated length | ingredients | scenes covered | spoken words. The source times must cover the whole video without gaps.
+
+## 3.2 Ingredients
+- One image per key scene state: the settled layout of that scene, sharp, 1080x1920, with final text and logo. Add one clean image per recurring character on a plain background.
+- Extract them from the source video at moments of stillness if the video is mine. Otherwise build original equivalents in HTML, or give an image prompt for each.
+- Skip motion-blurred frames and empty backgrounds. Check every image for blur, cropped text and artifacts.
+- Short unique file names (K01, K02, Zaki), used in prompts as `@K01`.
+- At most 6 per clip, listed in order of appearance. If a clip needs more, split it.
 
 ## 3.3 Clip prompt format
 Each clip prompt must work alone, because the model does not remember other clips. Use this structure:
 
 ```
-CLIP 03 of 08 | 9:16 | 10 seconds | refs: ref_style, ref_character
+CLIP 03 of 08 | Ingredients to Video | 9:16 | 10 seconds
+INGREDIENTS: @K09 = <2-4 word role>; @K10 = <role>; @K11 = <role>
 STYLE: <STYLE LOCK, word for word>
-START: <exact first frame: what is where, matching the end of CLIP 02>
-[0-3s] <subject, action, position in frame, camera, motion speed and feel>
-[3-7s] <...>
-[7-10s] <...>
-END: <exact last frame: what is where>
-ON-SCREEN TEXT: "<exact words>", position, style, appears at <time>   (or: No on-screen text)
-AUDIO: <SFX with times>. No music. No dialogue.
-KEEP OUT: <short plain sentences, e.g. No subtitles. No watermark. No extra characters.>
+OPENING: <what the first frame shows, matching how CLIP 02 ends>
+[0-3s] <action and motion that leads into this state>, matching @K09. Hold.
+[3-6s] <what changes and how>, matching @K10. Hold.
+[6-10s] <...>, matching @K11. Hold.
+ENDING: <what the last frame shows>
+AUDIO: <SFX>. No music.
+KEEP: Rebuild each ingredient exactly when its moment comes: same layout, colors, sizes and spelling. Show them full-frame, one after another, never side by side or as a collage. <exclusions as short sentences: No extra text. No subtitles. No watermark.>
 ```
 
+- Every ingredient appears in the INGREDIENTS line and in exactly the time range where it is needed. Give each important state a short hold so its text can be read.
+- Describe the movement between states, not only the states. Do not re-describe what the image already shows.
 - Time ranges run back to back and end exactly at the clip length.
 - Translate easing into visible behavior: "pops in within a third of a second, slightly overshoots, then settles". Video models do not read bezier values.
-- At most 3-4 visual beats per clip. If the source is denser, keep the strongest beats and list what you dropped.
-- Say "Single continuous shot" or write "Cut to" explicitly.
+- Say "One continuous shot" or write "Cut to" explicitly.
 - Put exclusions in the prompt itself. Do not rely on a negative-prompt field or a seed.
 
-**Text:** short Latin text (1-4 words) may be generated in the clip. For Arabic text, long text, numbers that must be exact, and logos, leave clean empty space in the clip and list the text in overlays.md.
+**Text:** put all text and logos inside the ingredient images and tell the model to copy them exactly. Arabic words must appear and leave as whole words, never letter by letter. Always list the same text in overlays.md too, so it can be placed on top in editing if the model garbles it. Test one Arabic clip before generating the rest.
 **Voice and music:** keep both out of the clips by default, because they can change from clip to clip. Add one continuous voiceover and one music track in editing.
 
 ## 3.4 Files
 ```
 flow-pack/
 ├── 00-flow-agent-prompt.txt   the ONE message I paste into the Flow Agent
-├── 01-reference-prompts.txt   image prompts for the refs
+├── 01-ingredients/            the images, or 01-ingredient-prompts.txt if you cannot create images
 ├── 02-clips/clip-01.txt ...   each clip prompt alone, for manual generation or retries
 ├── overlays.md                text | clip | in-out time | position % | font | color | animation
 ├── voiceover-and-music.md     full script with timings, voice direction, original music brief, SFX list
@@ -124,10 +131,10 @@ flow-pack/
 
 **00-flow-agent-prompt.txt** must be fully self-contained, with nothing like "see the other file". It contains, in order:
 1. The task: "Create a <N>-clip vertical video. Generate each clip separately using the prompts below. Do not merge, shorten, reorder or rewrite them."
-2. Settings: Omni Flash, 9:16, one output per clip, the exact length of each clip (none over MAX CLIP LENGTH).
-3. The reference image prompts. Create them first, then attach the named refs to each clip.
-4. The order of work: make the refs and CLIP 01, then STOP and show me. After I approve, generate the remaining clips.
-5. Continuity: where a clip continues the previous shot, use the previous clip's last frame as its start frame if available; otherwise follow the START description.
+2. Settings: Omni Flash, Ingredients to Video, 9:16, one output per clip, the exact length of each clip (none over MAX CLIP LENGTH). No start or end frames.
+3. The list of attached images. For each clip, attach only the ingredients it names, in that order, never more than 6. If images are missing, create them first from their prompts.
+4. The order of work: make CLIP 01, then STOP and show me. After I approve, generate the remaining clips.
+5. If there are more than about 12 images or 5 clips, split this into several messages, each with its own image list.
 6. Retry rule: if a clip fails or drifts from the style, report it and ask before regenerating, because each generation uses credits.
 7. Naming: clip-01, clip-02, and so on.
 8. ALL clip prompts in full.
@@ -139,7 +146,8 @@ flow-pack/
 Check these yourself, fix failures, then report the results:
 - [ ] Every clip is 3-10 seconds and its time ranges add up.
 - [ ] STYLE LOCK is identical in every clip prompt.
-- [ ] Each clip's START matches the previous clip's END, or the change is a deliberate cut.
+- [ ] Each clip uses 1-6 ingredients, and every ingredient is named inside a time range.
+- [ ] Each clip's OPENING matches the previous clip's ENDING, and the cut falls on an empty, solid or fast-moving moment.
 - [ ] All spoken words from the script appear exactly once.
 - [ ] The Flow Agent message makes sense to someone who has never seen the video.
 - [ ] Every file named in SKILL.md exists, and the frontmatter is within its limits.

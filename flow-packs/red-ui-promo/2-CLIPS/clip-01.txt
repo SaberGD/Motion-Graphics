@@ -1,8 +1,13 @@
-CLIP 01 of 15 | 9:16 | 5 seconds | START FRAME: K01.png | END FRAME: K02.png
+CLIP 01 of 5 | Ingredients to Video | 9:16 | 10 seconds
+INGREDIENTS: @K01 = slider; @K02 = browser window; @K03 = three pills in a row; @K04 = three pills stacked; @K05 = two circles and a star
 STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
-[0-1.5s] The red dot slides along the black pill from left to right with a smooth ease, like a slider being dragged. The background stays still.
-[1.5-2.3s] When the dot reaches the right end, the black pill turns into a white search bar and a light-grey browser window with three tiny red dots unfolds around it.
-[2.3-4s] The words "Designs that guide you right" type into the search bar letter by letter from the left.
-[4-5s] A small glossy coral arrow cursor flies in from the lower right, lands on the red dot and clicks; the dot squeezes slightly.
-AUDIO: soft slider swipe, light keyboard ticks, one mouse click. No music.
-KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.
+OPENING: The LIGHT background with the black slider of @K01.
+[0-1.2s] The red dot of @K01 slides along the black pill from left to right.
+[1.2-3.7s] The pill becomes the white search bar of @K02 as the browser window unfolds around it. "Designs that guide you right" types in letter by letter, then the coral cursor flies in and clicks the red dot.
+[3.7-5s] A giant white rounded tile with a thick red up-arrow rises from the bottom, fills the frame, then shrinks to the center over the DARK background.
+[5-6.3s] The tile lands small between the two pills of @K03: "Not just" and "work". Hold.
+[6.3-8s] The row swings vertical into @K04: the arrow turns to point right and "work" flips to "pixels". Hold.
+[8-10s] Two huge white circles enter from opposite corners and spiral inward, shrinking, while the pills shrink away, ending as @K05.
+ENDING: Exactly the layout of @K05.
+AUDIO: Slider swipe, keyboard ticks, mouse click, deep whoosh, soft pops, rising swirl. No music.
+KEEP: The ingredient images are finished designs. Rebuild each one exactly when its moment comes: same layout, colors, sizes and spelling. Show them full-frame, one after another, never side by side, never as pictures on a screen or in a collage. One continuous shot, locked-off camera. No scene cuts unless written. No photorealism, no 3D camera. No extra text, no new objects, no live-action people, no subtitles, no watermark. No music, no dialogue.

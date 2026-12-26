@@ -1,7 +1,10 @@
-CLIP 03 of 15 | 9:16 | 3 seconds | START FRAME: K03.png | END FRAME: K04.png
+CLIP 03 of 5 | Ingredients to Video | 9:16 | 4 seconds
+INGREDIENTS: @K13 = headline with burst lines
 STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
-[0-0.7s] The row of three pills holds, barely drifting.
-[0.7-2.2s] The row swings from horizontal to vertical: "Not just" moves to the top, the arrow tile rotates clockwise from up to right in the middle, and the red pill moves to the bottom while its word flips from "work" to "pixels".
-[2.2-3s] The stack settles with a small overshoot and holds.
-AUDIO: quick mechanical click and swish. No music.
-KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.
+OPENING: The empty DARK background.
+[0-1s] Red, white and grey rounded lines burst outward from the center like a firework.
+[1-2.4s] "Motion that" scales up in the center and the red pill "connects" opens under it, matching @K13.
+[2.4-4s] The coral cursor glides in from the right and touches the pill. The lines rotate very slowly.
+ENDING: Exactly the layout of @K13.
+AUDIO: Punchy impact, soft click. No music.
+KEEP: The ingredient images are finished designs. Rebuild each one exactly when its moment comes: same layout, colors, sizes and spelling. Show them full-frame, one after another, never side by side, never as pictures on a screen or in a collage. One continuous shot, locked-off camera. No scene cuts unless written. No photorealism, no 3D camera. No extra text, no new objects, no live-action people, no subtitles, no watermark. No music, no dialogue.

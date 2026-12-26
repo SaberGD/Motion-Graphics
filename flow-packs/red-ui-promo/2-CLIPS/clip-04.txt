@@ -1,7 +1,12 @@
-CLIP 04 of 15 | 9:16 | 3 seconds | START FRAME: K04.png | END FRAME: K05.png
+CLIP 04 of 5 | Ingredients to Video | 9:16 | 10 seconds
+INGREDIENTS: @K15 = gallery, laptop picture; @K16 = gallery, block city picture; @K17 = two labels; @K18 = four circles
 STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
-[0-1.8s] Two huge white circles enter from the upper-right and lower-left corners and orbit clockwise around the center, shrinking as they turn. The stack of pills shrinks with them.
-[1.8-2.6s] The pills shrink to nothing; the two white circles spiral into the center.
-[2.6-3s] A red four-point star spins open between the two small circles.
-AUDIO: rising swirl whoosh. No music.
-KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.
+OPENING: The empty LIGHT background.
+[0-1.5s] A thin black slider draws itself, and the laptop picture of @K15 is revealed from right to left by a wave of blocky pixel squares.
+[1.5-3.8s] The cursor drags the green dot to the left; the picture strip scrolls with it until it matches @K16, and the city blocks grow upward.
+[3.8-5s] A circular mask closes to the center, shrinking the gallery into a white dot over the DARK background. The dot splits into four white circles in a row.
+[5-7.6s] The circles separate into two pairs and stretch into the labels of @K17: "For creators" and "For businesses". Hold.
+[7.6-10s] The labels shrink back into plain circles, and all four circles spin together as in @K18.
+ENDING: Exactly the layout of @K18.
+AUDIO: Digital ticks, ratchet drag, iris whoosh, four pops, rising spin. No music.
+KEEP: The ingredient images are finished designs. Rebuild each one exactly when its moment comes: same layout, colors, sizes and spelling. Show them full-frame, one after another, never side by side, never as pictures on a screen or in a collage. One continuous shot, locked-off camera. No scene cuts unless written. No photorealism, no 3D camera. No extra text, no new objects, no live-action people, no subtitles, no watermark. No music, no dialogue.

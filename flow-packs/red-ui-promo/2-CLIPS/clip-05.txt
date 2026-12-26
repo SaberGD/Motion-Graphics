@@ -1,7 +1,10 @@
-CLIP 05 of 15 | 9:16 | 3 seconds | START FRAME: K06.png | END FRAME: K07.png
+CLIP 05 of 5 | Ingredients to Video | 9:16 | 5 seconds
+INGREDIENTS: @K19 = logo and web address
 STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
-[0-0.8s] The red star spins, turns into a thin red outline and vanishes.
-[0.8-2.2s] The black word "Ideas" appears letter by letter; each letter rises from below with a fade and a small bounce.
-[2.2-3s] Two small red four-point sparkles twinkle in, one at the upper left of the word and one at the lower right.
-AUDIO: bright sparkle chime. No music.
-KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.
+OPENING: The LIGHT background with the logo tile of @K19 slightly larger than final.
+[0-0.8s] The logo tile scales down smoothly to its final size.
+[0.8-2.2s] The web address of @K19 types in underneath.
+[2.2-5s] Everything holds, matching @K19. The logo stays sharp and undistorted.
+ENDING: Exactly the layout of @K19.
+AUDIO: One deep final hit fading out. No music.
+KEEP: The ingredient images are finished designs. Rebuild each one exactly when its moment comes: same layout, colors, sizes and spelling. Show them full-frame, one after another, never side by side, never as pictures on a screen or in a collage. One continuous shot, locked-off camera. No scene cuts unless written. No photorealism, no 3D camera. No extra text, no new objects, no live-action people, no subtitles, no watermark. No music, no dialogue.

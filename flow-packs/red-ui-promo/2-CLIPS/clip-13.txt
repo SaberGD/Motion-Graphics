@@ -1,8 +1,0 @@
-CLIP 13 of 15 | 9:16 | 4 seconds | START FRAME: K16.png | END FRAME: K17.png
-STYLE: Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.
-[0-0.8s] A circular mask closes toward the center, shrinking the whole pink gallery into a small white dot and revealing the dark gradient around it.
-[0.8-1.6s] The dot splits into a row of four white circles: a black star icon, two plain white, and black vertical sound bars.
-[1.6-2.4s] The row ripples like a wave and separates into two pairs, upper left and lower right.
-[2.4-4s] The plain circles stretch into white pills that read "For creators" and "For businesses". Tiny white sparkles twinkle.
-AUDIO: iris whoosh, four quick pops. No music.
-KEEP: Use the start frame and end frame exactly as given: same layout, colors, spelling and sizes. Single continuous shot, locked-off camera, no scene cuts. No photorealism, no 3D camera, no people, no hands. No extra text, no misspelled or morphing letters, no subtitles, no watermark. No music, no dialogue.

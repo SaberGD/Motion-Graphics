@@ -1,0 +1,45 @@
+STYLE=("Flat 2D motion graphics, a premium UI-style promo for a design studio. Crisp vector shapes, perfectly sharp edges, generous empty space, everything centered. "
+ "Two alternating worlds: LIGHT = soft blurry pale-pink silk gradient (#F9D3D1 to #F7E9E8); DARK = vertical gradient from near-black (#111111) at the top to muted red (#BF3B3C) at the bottom. "
+ "Accents: pure red #FA0000, white, black. Rounded pills and circles. Clean modern sans-serif lettering like Inter Medium. Motion is snappy and elastic: elements accelerate fast, overshoot slightly, then settle.")
+EXTRA_KEEP="No scene cuts unless written. No photorealism, no 3D camera."
+BATCHES=[(1,5)]
+# source in, out, generated seconds, ingredients, opening, beats, ending, sfx
+CLIPS=[
+(0,5.87,10,[("K01","slider"),("K02","browser window"),("K03","three pills in a row"),("K04","three pills stacked"),("K05","two circles and a star")],
+ "The LIGHT background with the black slider of @K01.",
+ ["[0-1.2s] The red dot of @K01 slides along the black pill from left to right.",
+  "[1.2-3.7s] The pill becomes the white search bar of @K02 as the browser window unfolds around it. \"Designs that guide you right\" types in letter by letter, then the coral cursor flies in and clicks the red dot.",
+  "[3.7-5s] A giant white rounded tile with a thick red up-arrow rises from the bottom, fills the frame, then shrinks to the center over the DARK background.",
+  "[5-6.3s] The tile lands small between the two pills of @K03: \"Not just\" and \"work\". Hold.",
+  "[6.3-8s] The row swings vertical into @K04: the arrow turns to point right and \"work\" flips to \"pixels\". Hold.",
+  "[8-10s] Two huge white circles enter from opposite corners and spiral inward, shrinking, while the pills shrink away, ending as @K05."],
+ "Exactly the layout of @K05.","Slider swipe, keyboard ticks, mouse click, deep whoosh, soft pops, rising swirl"),
+(5.87,10.67,9,[("K06","red star"),("K07","word Ideas"),("K08","words That perform"),("K09","website card"),("K10","grey name label"),("K11","white moodboard card")],
+ "The LIGHT background with the big red star of @K06.",
+ ["[0-1.4s] The star of @K06 spins and vanishes while \"Ideas\" bounces in letter by letter, with two small red sparkles, as in @K07.",
+  "[1.4-2.8s] \"Ideas\" slides off to the left and \"That perform\" slides in from the right, as in @K08. Hold.",
+  "[2.8-4.2s] The words collapse into a small black square that scales up into the website card of @K09; the layouts inside drift diagonally.",
+  "[4.2-7s] The card tilts, turns flat grey and grows into @K10; the selection box stretches as \"Saber Group\" types in. Hold.",
+  "[7-9s] The grey shape rotates upright, shrinks and turns into the white card of @K11; its thumbnails scroll slowly up and the dark-red ribbon sweeps in behind it."],
+ "Exactly the layout of @K11.","Sparkle chime, swish, bassy pop, paper flick, typing ticks, smooth whoosh"),
+(10.67,12.77,4,[("K13","headline with burst lines")],
+ "The empty DARK background.",
+ ["[0-1s] Red, white and grey rounded lines burst outward from the center like a firework.",
+  "[1-2.4s] \"Motion that\" scales up in the center and the red pill \"connects\" opens under it, matching @K13.",
+  "[2.4-4s] The coral cursor glides in from the right and touches the pill. The lines rotate very slowly."],
+ "Exactly the layout of @K13.","Punchy impact, soft click"),
+(12.77,18.67,10,[("K15","gallery, laptop picture"),("K16","gallery, block city picture"),("K17","two labels"),("K18","four circles")],
+ "The empty LIGHT background.",
+ ["[0-1.5s] A thin black slider draws itself, and the laptop picture of @K15 is revealed from right to left by a wave of blocky pixel squares.",
+  "[1.5-3.8s] The cursor drags the green dot to the left; the picture strip scrolls with it until it matches @K16, and the city blocks grow upward.",
+  "[3.8-5s] A circular mask closes to the center, shrinking the gallery into a white dot over the DARK background. The dot splits into four white circles in a row.",
+  "[5-7.6s] The circles separate into two pairs and stretch into the labels of @K17: \"For creators\" and \"For businesses\". Hold.",
+  "[7.6-10s] The labels shrink back into plain circles, and all four circles spin together as in @K18."],
+ "Exactly the layout of @K18.","Digital ticks, ratchet drag, iris whoosh, four pops, rising spin"),
+(18.67,23.0,5,[("K19","logo and web address")],
+ "The LIGHT background with the logo tile of @K19 slightly larger than final.",
+ ["[0-0.8s] The logo tile scales down smoothly to its final size.",
+  "[0.8-2.2s] The web address of @K19 types in underneath.",
+  "[2.2-5s] Everything holds, matching @K19. The logo stays sharp and undistorted."],
+ "Exactly the layout of @K19.","One deep final hit fading out"),
+]

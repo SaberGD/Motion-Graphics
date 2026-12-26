@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit clip-01.mp4 ... clip-15.mp4 to the original beat timing and join them.
+"""Fit clip-01.mp4, clip-02.mp4 ... to the original beat timing and join them.
 Usage: python3 assemble.py CLIPS_FOLDER [--music song.mp3] [--sfx 0.5] [-o final.mp4]     (needs ffmpeg)
 --sfx sets the volume of the clips' own sound (0 = off)."""
 import argparse, json, pathlib, subprocess as sp, tempfile
