@@ -273,7 +273,7 @@ def slots_(o, ms):
 
 
 def sky_and_light():
-    hor = AC.sky("#e6f3df", "#3b93a6")
+    hor = AC.sky("#7fcfd6", "#1f7f9c")
     m = AC.cloud_mat(hor)
     e = D.objects.new("Clouds", None); C.collection.objects.link(e)
     base = [AC.cloud_mesh(s, m) for s in (3, 4)]
