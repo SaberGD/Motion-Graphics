@@ -29,9 +29,9 @@ def key(o, path, f, step=6, idx=-1):
         o.keyframe_insert(path, index=idx, frame=fr + 1)
 
 
-def linear(o, path, idx, a, b):
+def linear(o, path, idx, a, b, frames=N_FR):
     """Two linear keys: constant speed."""
-    for fr, v in ((1, a), (N_FR + 1, b)):
+    for fr, v in ((1, a), (frames + 1, b)):
         getattr(o, path)[idx] = v
         o.keyframe_insert(path, index=idx, frame=fr)
     for c in fcurves(o):

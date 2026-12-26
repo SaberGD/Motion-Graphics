@@ -264,7 +264,7 @@ def planet():
     for o in list(D.objects):
         if o.type == "MESH" and not o.parent and o.hide_render:
             D.objects.remove(o)
-    linear(e, "rotation_euler", 0, 0, -TAU / SECT)                      # top of the planet moves toward +Y
+    linear(e, "rotation_euler", 0, 0, -TAU / SECT, N_FR)                      # top of the planet moves toward +Y
     return e
 
 
