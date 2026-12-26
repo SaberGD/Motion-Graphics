@@ -237,11 +237,24 @@ def head(M):
             l = new_obj(nm, bm, M["skin"], 1)
             solidify(l, .022, 0)
             tag(l, "paint", lambda p: (.3, 0, 0))
+            if up:                                                         # shape key: upper lid slides down over the eye
+                l.shape_key_add(name="Basis")
+                sk = l.shape_key_add(name="blink")
+                for i in range(9):
+                    for j in range(25):
+                        b = rad(-88 + 176 * j / 24)
+                        a, R = rad(lerp(-41 * cos(b) ** .7, a1, i / 8)), .284
+                        sk.data[i * 25 + j].co = (R * sin(b), -R * cos(b) * cos(a), R * cos(b) * sin(a))
             put(l, c, (0, 6 * -s, 0))
             parts.append(l)
             if up:                                                         # lashes: the lid edge duplicated and extruded
                 pts = [V((.29 * sin(b), -.29 * cos(b) * cos(rad(40 * cos(b) ** .7)), .29 * cos(b) * sin(rad(40 * cos(b) ** .7)))) for b in [rad(-76 + 152 * j / 24) for j in range(25)]]
                 la = sweep("Lashes", pts, lambda t, s=s: .010 + .020 * sin(pi * t) ** .6 * (.7 + .5 * (t if s > 0 else 1 - t)), 8, M["lash"], 1)
+                la.shape_key_add(name="Basis")
+                sk = la.shape_key_add(name="blink")
+                for q, v in zip(sk.data, la.data.vertices):
+                    k = math.sqrt(max(0, 1 - min(1, abs(v.co.x) / .29) ** 2)) ** .7
+                    q.co = Matrix.Rotation(rad(80 * k), 3, "X") @ v.co
                 put(la, c, (0, 6 * -s, 0))
                 parts.append(la)
                 br = sweep("Eyebrow", catmull([(s * (.13 + .52 * t), -1.02 + .30 * t * t, .36 + .10 * sin(pi * min(1, t * .85 + .1)) - .02 * t) for t in [i / 6 for i in range(7)]], 4),
@@ -408,7 +421,7 @@ def glasses(M):
         P.append(sweep("Rim", ring, .019, 8, M["gold"], 1, closed=True))
         l = put(lathe("Lens", [(.0, .0), (.17, -.006), (.325, -.03)], 40, M["lens"], 1, caps=(False, False)), (s * .40, -1.125, -.07), (90, 0, 0))
         P.append(l)
-        P.append(sweep("Temple", catmull([(s * .735, -1.05, -.02), (s * .86, -.96, .0), (s * 1.0, -.55, .02), (s * 1.0, .0, .06), (s * .98, .2, -.1)], 5), .016, 8, M["gold"]))
+        P.append(sweep("Temple", catmull([(s * .735, -1.05, -.02), (s * .86, -.96, .0), (s * .985, -.55, .02), (s * 1.0, -.2, .05), (s * .985, .03, .03)], 5), .016, 8, M["gold"]))
     P.append(sweep("Nose bridge", catmull([(-.075, -1.12, -.04), (-.03, -1.165, .03), (.03, -1.165, .03), (.075, -1.12, -.04)], 5), .017, 8, M["gold"]))
     return P
 
@@ -452,10 +465,12 @@ def shoe(M):
     P = []
     secs = [(.30, .15, .10, .36), (.24, .205, .10, .40), (.10, .215, .10, .42), (-.06, .215, .10, .395), (-.20, .235, .10, .33), (-.36, .262, .10, .30), (-.50, .245, .10, .275), (-.60, .17, .11, .235), (-.645, .06, .13, .19)]
 
-    def shell(name, m, f, sub=2, n=20):
+    def shell(name, m, f, sub=2, n=20, ymax=9):
         bm = bmesh.new()
         rings = []
-        for y, w, z0, z1 in interp_rows(secs, 2):
+        for y, w, z0, z1 in interp_rows(secs, 4 if ymax < 9 else 2):
+            if y > ymax:
+                continue
             rings.append([bm.verts.new(f(y, w, z0, z1, 2 * pi * i / n)) for i in range(n)])
         skin(bm, rings)
         return new_obj(name, bm, m, sub)
@@ -463,7 +478,7 @@ def shoe(M):
     P.append(up)
     P.append(shell("Shoe sole", M["rubber"], lambda y, w, z0, z1, a: ((w + .028) * math.copysign(abs(cos(a)) ** .45, cos(a)), y * 1.045, .075 + .062 * math.copysign(abs(sin(a)) ** .45, sin(a)) + (.02 if y < -.5 else 0))))
     P.append(shell("Shoe outsole", M["sole"], lambda y, w, z0, z1, a: ((w + .022) * math.copysign(abs(cos(a)) ** .4, cos(a)), y * 1.035, .018 + .018 * math.copysign(abs(sin(a)) ** .4, sin(a)))))
-    toe = shell("Toe cap", M["shoe2"], lambda y, w, z0, z1, a: ((w + .012) * cos(a) * (1 - .22 * max(0, sin(a))), min(y, -.40) * 1.012, z0 + (z1 + .012 - z0) * (.5 + .5 * sin(a))))
+    toe = shell("Toe cap", M["shoe2"], lambda y, w, z0, z1, a: ((w + .012) * cos(a) * (1 - .22 * max(0, sin(a))), y * 1.012, z0 + (z1 + .012 - z0) * (.5 + .5 * sin(a))), ymax=-.38)
     P.append(toe)
     P.append(put(loft("Collar", [(0, .06, .30, .165, .20), (0, .06, .42, .160, .19), (0, .065, .50, .172, .20), (0, .065, .52, .165, .19)], M["shoe2"], 24, 2, thick=.035)))
     tng = sweep("Tongue", catmull([(0, -.30, .33), (0, -.18, .42), (0, -.10, .50), (0, -.12, .60)], 4), .11, 8, M["shoe2"], 1, section=[(cos(2 * pi * i / 8) * .22, sin(2 * pi * i / 8)) for i in range(8)], up=(0, -.6, .8))
@@ -488,7 +503,7 @@ def body(M):
     A(tag(loft("Neck", [(0, .04, 2.55, .30, .24), (0, .03, 2.8, .235, .21), (0, .0, 3.02, .225, .21), (0, -.02, 3.25, .26, .25)], M["skin"], 28, 3), "paint", paint(.12)))
     tee = loft("Tee", [(0, 0, 1.52, .50, .37), (0, -.01, 1.62, .515, .385), (0, -.02, 1.85, .50, .385), (0, -.01, 2.15, .485, .355), (0, .0, 2.42, .47, .325), (0, .01, 2.62, .39, .28), (0, .02, 2.72, .29, .245), (0, .02, 2.76, .262, .235)], M["tee"], 56, 6, thick=.02)
     A(folds(tee, .016, (2.2, 2.2, 5), 3))
-    print_ = put(pixel_badge(M), (0, -.405, 2.12), (88, 0, 0), .36)
+    print_ = put(pixel_badge(M), (-.075, -.405, 2.12), (88, 0, 0), .32)
     A(print_)
     # --- jacket: open shell, then folds, hem, collar, pocket, zip
     JR = [(0, .0, 1.50, .565, .445), (0, .0, 1.60, .595, .465), (0, .0, 1.85, .585, .455), (0, .01, 2.15, .555, .42), (0, .015, 2.40, .545, .385), (0, .02, 2.58, .49, .345), (0, .03, 2.70, .37, .295), (0, .03, 2.76, .32, .275)]
@@ -664,6 +679,17 @@ def build(pose="wave"):
             o.parent = root if low else chest
     chest.parent = root
     return dict(M=M, root=root, head=hd, chest=chest, L=L, R=R, H=H, B=B)
+
+
+def blink(H, frames):
+    """Close in 2 frames, open in 4."""
+    for o in H:
+        if o.type == "MESH" and o.data.shape_keys and "blink" in o.data.shape_keys.key_blocks:
+            k = o.data.shape_keys.key_blocks["blink"]
+            for f in frames:
+                for d, v in ((-2, 0), (0, 1), (1, 1), (5, 0)):
+                    k.value = v
+                    k.keyframe_insert("value", frame=f + d)
 
 
 def studio(bg="#79aaa8"):
