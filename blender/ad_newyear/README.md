@@ -3,7 +3,7 @@
 Two cuts: `VER=near` (big readable banner, default) and `VER=far` (more of the place).
 
 1. `shot.py`: shots, light, airship path as (column, row, distance) at the start and the end.
-2. `VER=near SHOT=giza blender -b --python scene.py -- --samples 12 --out CG/giza` (about 7 s a frame on 4 cores)
+2. `VER=near SHOT=giza blender -b --python scene.py -- --samples 12 --out CG/giza` (7-10 s a frame on 4 cloud cores; under 1 s with `--gpu 1` on an M4 Pro)
 3. `VER=near SHOT=giza LAYER=1 python comp.py CG/giza F/giza` → JPG frames, and `F/giza_layer` with the airship alone (transparent)
 4. `python sound.py audio mix.wav` → mix, `_music` and `_fx` stems
 
