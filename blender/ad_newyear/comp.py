@@ -125,7 +125,7 @@ def one(f):
     if NAME == "aswan": b = water(b, t)
     sh = shadow(t); fw, flash = fire(t) if BUR else (0, np.zeros(3))
     if sh.any(): b = b * (1 - (sh * ss(S.HORIZON + 12, S.HORIZON + 50, YS) * (1 - SKY))[..., None] * np.array([.42, .50, .56]))
-    if BUR: b = b + fw * SKY[..., None] + P * (1 - SKY[..., None]) * flash * (.9 if NAME == "finale" else .1)
+    if BUR: b = b + fw * SKY[..., None] + P * (1 - SKY[..., None]) * flash * (.45 if NAME == "finale" else .1)
     b = b * (1 - birds(t) * SKY[..., None] * .8)
     hz = np.array(Q["haze"][:3]); hk = Q["haze"][3]; rgb = rgb * (1 - hk) + hz * hk * al + (rgb * flash * .35 + al * flash * .015 if NAME == "finale" else 0)
     if OCC: k = SKY[..., None]; rgb, al = rgb * k, al * k
