@@ -33,8 +33,8 @@ def night(p, m):
     g = p.mean(2, keepdims=True); hz = np.clip((YS - 300) / 1150, 0, 1)[..., None]; cl = np.clip(g - .55, 0, .4)
     sky = np.array([.115, .055, .028]) * (1 - hz ** 2) + np.array([.17, .125, .125]) * hz ** 2 + cl * np.array([.13, .09, .075]) * (.4 + hz)
     rng = np.random.default_rng(5); st = np.zeros((ch, cw), "f4"); st[rng.integers(0, ch * 6 // 10, 170), rng.integers(0, cw, 170)] = rng.uniform(.3, 1, 170) ** 2.5 * 2.2; sky = sky + G(st, .8)[..., None] * (1 - hz)
-    pyr = 1 - m; lit = ss(1050, 1440, YS)[..., None] * .75 + .25; stone = (p ** 1.5) * np.array([.36, .58, .82]) * lit * 1.0                                   # warm lamps at the foot, light falls off upwards
-    grd = ss(1500, 1545, YS)[..., None]; pool = np.exp(-((YS - 1500) / 120) ** 2)[..., None]; ground = (p ** 1.4) * (np.array([.30, .27, .26]) + pool * np.array([.25, .42, .62])); land = stone * (1 - grd) + ground * grd
+    pyr = 1 - m; lit = ss(1080, 1700, YS)[..., None] * .85 + .30; stone = (p ** 1.5) * np.array([.36, .58, .82]) * lit * 1.0                                   # warm lamps at the foot, light falls off upwards
+    grd = ss(1715, 1745, YS)[..., None]; pool = np.exp(-((YS - 1735) / 70) ** 2)[..., None]; ground = (p ** 1.4) * (np.array([.30, .27, .26]) + pool * np.array([.25, .42, .62])); land = stone * (1 - grd) + ground * grd
     return (sky * m[..., None] + land * (1 - m[..., None])).astype("f4")
 
 
